@@ -1,0 +1,107 @@
+#=========================
+# Application keybindings
+#=========================
+
+# Lock Screen (slock)
+super + o
+    slock
+
+# Screenshot (flameshot)
+super + u
+    flameshot gui
+
+# Launch Application Menu (rofi)
+super + space
+   	rofi -show drun -modi drun -line-padding 4 -hide-scrollbar -show-icons -theme ~/.config/dwm-rick/rofi/config.rasi
+   	 
+# help with shortcuts
+super + x; h
+	~/.config/dwm-rick/scripts/help
+	
+# Reload sxhkd (Hotkey Daemon)
+super + ctrl + Escape
+	pkill -USR1 -x sxhkd; notify-send 'sxhkd' 'Reloaded config'
+    
+# Paste to note (bashrc note)
+super + shift + v
+    bash -ic 'note clip && notify-send "📋 Clipboard saved to notes"'
+
+# DWM Layout Menu	
+super + shift + l
+    ~/.config/dwm-rick/scripts/dwm-layout-menu.sh
+
+# Launch Browser (Chromium)
+super + x; b
+    chromium
+    
+# Launch Browser in New Window (Chromium)
+super + x; shift + b
+	chromium --new-window
+
+# Launch File Manager (Thunar)
+super + x; f
+	thunar
+
+# Launch Editor (Emacs)
+super + x; e
+	emacs
+
+# Launch GIMP (Image Editor)
+super + x; g
+	gimp
+	
+# Launch Discord	
+super + x; d
+	Discord
+
+# Launch OBS (Screen Recording/Streaming)
+super + x; o
+	obs
+	
+# Increase Volume (Custom Script)
+super + apostrophe
+    ~/.config/dwm-rick/scripts/changevolume up
+
+# Decrease Volume (Custom Script)   
+super + semicolon
+	~/.config/dwm-rick/scripts/changevolume down
+	
+# Toggle Mute (Custom Script)
+super + slash
+	~/.config/dwm-rick/scripts/changevolume mute
+	
+# Dedicated Key for Volume Up
+XF86AudioRaiseVolume
+	~/.config/dwm-rick/scripts/changevolume up
+	
+# Dedicated Key for Volume Down
+XF86AudioLowerVolume
+	~/.config/dwm-rick/scripts/changevolume down
+	
+# Dedicated Key for Mute
+XF86AudioMute
+	~/.config/dwm-rick/scripts/changevolume mute
+
+# Increase Screen Brightness
+XF86MonBrightnessUp
+	xbacklight +10
+
+# Decrease Screen Brightness
+XF86MonBrightnessDown
+	xbacklight -10
+	
+# Take a Screenshot (Region Select)
+super + Print
+	flameshot gui --path ~/Screenshots/
+
+# Take a Fullscreen Screenshot
+Print
+	flameshot full --path ~/Screenshots/
+	
+# Enable Redshift (Night Light)
+super + alt + r
+	~/.config/dwm-rick/scripts/redshift-on
+
+# Disable Redshift (Night Light)
+super + alt + b
+	~/.config/dwm-rick/scripts/redshift-off
